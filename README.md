@@ -23,6 +23,12 @@ To avoid mistakes, we should "protect" these branches on GitHub, meaning all inc
 
 all of which need to occur during the GitHub actions workflows.
 
+Releases are triggered by pushes to these protected branches. The shared workflow
+checks the exact commit against merged PRs and preserves `[skip release]`.
+Direct pushes and generated version/docs commits do not release. Merge the matching
+`github-support` implementation before updating this template and application
+callers on both release branches. Existing manual stable-tag recovery is unchanged.
+
 ## Required software
 
 - Poetry: for managing package dependencies
